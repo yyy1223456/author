@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粤剧角色翻转卡片</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .title {
+            text-align: center;
+            font-family: "SimSun", serif;
+            color: #8B4513;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* 卡片容器：灵活布局 */
+        .flip-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* 卡片样式：核心动画载体 */
+        .flip-card {
+            width: 320px;
+            height: 450px;
+            perspective: 1200px; /* 增强透视感 */
+            cursor: pointer;
+            transition: transform 0.3s ease; /* 悬停缩放动画 */
+        }
+
+        /* 悬停时轻微放大，增强交互反馈 */
+        .flip-card:hover {
+            transform: scale(1.03);
+        }
+
+        /* 卡片内部：控制翻转逻辑 */
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 缓动函数让翻转更自然 */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12); /* 初始阴影 */
+            border-radius: 12px;
+        }
+
+        /* 点击翻转：绕Y轴180度 */
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2); /* 翻转后加深阴影 */
+        }
+
+        /* 正面和背面通用样式 */
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* 背面样式：粤剧元素背景 + 角色名 */
+        .flip-card-back {
+            background: linear-gradient(135deg, #f8e1d1 0%, #f0c8b0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 8px solid #d4a070;
+            transform: rotateY(180deg); /* 初始隐藏文字面 */
+        }
+
+        .back-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            background-image: url('https://picsum.photos/seed/yueopera/80/80');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+            transition: transform 0.3s ease;
+        }
+
+        .flip-card:hover .back-icon {
+            transform: rotate(5deg) scale(1.1); /* 悬停时图标微动 */
+        }
+
+        .role-name {
+            font-family: "Ma Shan Zheng", cursive; /* 书法字体增强粤剧氛围 */
+            font-size: 36px;
+            color: #8B2323;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.1);
+        }
+
+        /* 正面样式：角色图片（初始显示） */
+        .flip-card-front {
+            /* 移除初始旋转，让图片面默认显示 */
+            border: 8px solid #fff;
+        }
+
+        .role-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.5s ease; /* 图片过渡效果 */
+        }
+
+        .flip-card.flipped .role-img {
+            filter: saturate(1.1); /* 翻转后图片稍增饱和度 */
+        }
+    </style>
+    <!-- 引入书法字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1 class="title">粤剧角色图鉴</h1>
+
+    <div class="flip-container">
+        <!-- 文生 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="查找粤剧角色图片1.png" alt="粤剧文生" class="role-img">
+                </div>
+                <div class="flip-card-back">
+                    <div class="role-name">文生</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 武生 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="查找粤剧角色图片2.png" alt="粤剧武生" class="role-img">
+                </div>
+                <div class="flip-card-back">
+                    <div class="role-name">武生</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 花旦 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="查找粤剧角色图片3.png" alt="粤剧花旦" class="role-img">
+                </div>
+                <div class="flip-card-back">
+                    <div class="role-name">花旦</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 武旦 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="查找粤剧角色图片4.png" alt="粤剧武旦" class="role-img">
+                </div>
+                <div class="flip-card-back">
+                    <div class="role-name">武旦</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 红脸 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="查找粤剧角色图片5.png" alt="粤剧红脸" class="role-img">
+                </div>
+                <div class="flip-card-back">
+                    <div class="role-name">红脸</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 黑脸 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="查找粤剧角色图片6.png" alt="粤剧黑脸" class="role-img">
+                </div>
+                <div class="flip-card-back">
+                    <div class="role-name">黑脸</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 文丑 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="查找粤剧角色图片7.png" alt="粤剧文丑" class="role-img">
+                </div>
+                <div class="flip-card-back">
+                    <div class="role-name">文丑</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 武丑 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="查找粤剧角色图片8.png" alt="粤剧武丑" class="role-img">
+                </div>
+                <div class="flip-card-back">
+                    <div class="role-name">武丑</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 点击卡片翻转逻辑
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.flip-card');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // 翻转时添加轻微震动效果
+                    card.querySelector('.flip-card-inner').classList.add('shake');
+                    setTimeout(() => {
+                        card.querySelector('.flip-card-inner').classList.remove('shake');
+                    }, 300);
+                    
+                    // 核心翻转状态切换
+                    card.classList.toggle('flipped');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
